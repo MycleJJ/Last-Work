@@ -1,0 +1,38 @@
+{% extends 'forum/base.html' %}
+
+{% block title %}Удаление сообщения - Simple Forum{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-warning">
+            <h4 class="mb-0">Удаление сообщения</h4>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h5>Вы уверены, что хотите удалить это сообщение?</h5>
+                <p class="mb-0">Это действие нельзя отменить.</p>
+            </div>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Сообщение:</h6>
+                    <p class="mb-2">{{ post.content|linebreaks }}</p>
+                    <small class="text-muted">
+                        Автор: {{ post.author.username }} | 
+                        Дата: {{ post.created_at|date:"d.m.Y H:i" }}
+                    </small>
+                </div>
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Да, удалить</button>
+                    <a href="{% url 'topic_detail' topic_id=post.topic.id %}" class="btn btn-outline-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

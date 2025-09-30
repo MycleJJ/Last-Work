@@ -1,0 +1,48 @@
+{% extends 'forum/base.html' %}
+{% comment %} главная страница {% endcomment %}
+
+{% block title %}Главная - Simple Forum{% endblock %}
+
+{% block content %}
+
+{% for category in categories %}
+<div class="card mb-3">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <a href="{% url 'category_topics' category.id %}" class="text-decoration-none">
+                {{ category.name }}
+            </a>
+        </h5>
+        {% if category.description %}
+            <p class="mb-0 text-muted">{{ category.description }}</p>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        {% if category.topic_set.all %}
+            {% for topic in category.topic_set.all|slice:":5" %}
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <div>
+                    <a href="{% url 'topic_detail' topic.id %}" class="fw-bold text-decoration-none">
+                        {{ topic.title }}
+                    </a>
+                    <br>
+                    <small class="text-muted">
+                        Автор: {{ topic.author.username }} | 
+                        Дата: {{ topic.created_at|date:"d.m.Y H:i" }} |
+                        Просмотров: {{ topic.views }}
+                    </small>
+                </div>
+                <span class="badge bg-secondary">{{ topic.posts.count }} сообщ.</span>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted mb-0">Пока нет тем в этой категории</p>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-info">
+    Пока нет категорий. Добавьте их через админку!
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'forum/base.html' %}
+
+{% block title %}Удаление темы - Simple Forum{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Удаление темы</h4>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h5>Вы уверены, что хотите удалить тему "{{ topic.title }}"?</h5>
+                <p class="mb-0">Будут удалены все сообщения в этой теме. Это действие нельзя отменить.</p>
+            </div>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Тема:</h6>
+                    <p class="mb-2">{{ topic.title }}</p>
+                    <p class="mb-2">{{ topic.content|linebreaks|truncatewords:30 }}</p>
+                    <small class="text-muted">
+                        Автор: {{ topic.author.username }} | 
+                        Дата: {{ topic.created_at|date:"d.m.Y H:i" }} |
+                        Сообщений: {{ topic.post_set.count }}
+                    </small>
+                </div>
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Да, удалить</button>
+                    <a href="{% url 'topic_detail' topic_id=topic.id %}" class="btn btn-outline-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
